@@ -31,7 +31,7 @@ const DIST = path.join(ROOT, 'dist');
 const ROOT_PAGES = [
   'admin.html', 'cad.html', 'contact.html', 'customer.html',
   'facader.html', 'guide-en.html', 'guide-ko.html', 'index.html', 'modeling.html',
-  'output.html', 'rcwv5.html', 'talks.html', 'todo.html', 'trial.html',
+  'output.html', 'todo.html', 'trial.html',
   'whatsnew-5.3.1.html', 'whatsnew-5.3.2.html', 'whatsnew-5.4.0.html', 'whatsnew-5.4.1.html', 'whatsnew-5.4.2.html', 'whatsnew-5.4.3.html', 'whatsnew-5.4.4.html', 'whatsnew-5.4.5.html', 'whatsnew-5.4.6.html', 'whatsnew-5.4.7.html', 'whatsnew-5.4.8.html', 'whatsnew-5.4.9.html', 'whatsnew-5.4.10.html', 'whatsnew-5.4.11.html', 'whatsnew.html'
 ];
 const ROOT_ASSETS = ['changes.js'];
@@ -109,6 +109,11 @@ function redirectsFile(pageNames) {
     lines.push(`/${bare}   /rcw/${bare}   301`);
   }
   lines.push('');
+  lines.push('# 옛 발표 자료 목록(2026-11-17 발표 때 알린 주소) → 발표자료 1(RCad.Facader). 목록 페이지는 2026-11-23 에 없앴다.');
+  lines.push('/rcw/talks        /rcw/facader   301');
+  lines.push('/rcw/talks.html   /rcw/facader   301');
+  lines.push('/talks            /rcw/facader   301');
+  lines.push('');
   return lines.join('\n');
 }
 
@@ -143,9 +148,9 @@ async function main() {
   if (imgCountRoot === 0) throw new Error('img/ 가 비었다.');
   if (imgCountRoot !== imgCountRcw) throw new Error('img/ 두 사본의 개수가 다르다 — 복사 도중 문제.');
 
-  // fcd/ → dist/rcw/fcd/ (Facader Editor 발표 자료 — facader.html 이 상대경로로 읽는다. 2026-11-17 부터 이틀만 올린다)
-  // 발표 자료 목록 = talks.html(메뉴 '발표 자료') → facader.html · rcwv5.html. rcwv5.html 은 영상까지 든 한 파일(18.6 MB) —
-  // CF Pages 는 파일 하나 25 MiB 까지라 영상을 더 넣으면 fcd/ 처럼 폴더로 빼야 한다.
+  // fcd/ → dist/rcw/fcd/ (Facader Editor 발표 자료 — facader.html 이 상대경로로 읽는다)
+  // 상단 메뉴 'RCad.Facader' → facader.html 바로(2026-11-23). 목록 talks.html 과 발표자료 2 rcwv5.html 은 없앴다.
+  // CF Pages 는 파일 하나 25 MiB 까지 — 영상은 페이지에 넣지 말고 fcd/ 처럼 폴더로 뺀다.
   const fcdCount = await copyDir(path.join(ROOT, 'fcd'), path.join(DIST, 'rcw', 'fcd'));
   console.log(`[build] fcd/ ${fcdCount}개 파일 → dist/rcw/fcd/`);
 
